@@ -369,8 +369,9 @@ window.loadStats = async () => {
     try {
       const lg = await rpc('admin_league_stats');
       const el = Number(lg.eligible_players) || 0, inl = (Number(lg.waiting_players) || 0) + (Number(lg.playing_players) || 0), all = Number(s.players) || 0;
-      html += [[el, 'مؤهلون للدوري (أكملوا فصلًا)'], [inl, 'مشتركون في دوري'], [all ? Math.round((100 * el) / all) + '%' : '0%', 'نسبة المؤهلين من كل اللاعبين']]
-        .map(([n, l]) => `<div class="stat"><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('');
+      html += [[el, 'مؤهلون للدوري (أكملوا فصلًا)'], [inl, 'مشتركون في دوري']]
+        .map(([n, l]) => `<div class="stat"><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')
+        + `<div class="stat"><b>${esc(all ? Math.round((100 * el) / all) + '%' : '0%')}</b><span>نسبة المؤهلين من كل اللاعبين</span></div>`;
     } catch (e) { /* قبل تنفيذ تحديث قاعدة البيانات لا تتوفر إحصائيات الدوري */ }
     $('stats').innerHTML = html;
     loadProgress();
